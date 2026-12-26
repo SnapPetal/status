@@ -67,6 +67,18 @@ sites:
       - 302
       - 200
 
+  - name: n8n
+    url: https://n8n.thonbecker.biz
+    # Cloudflare Access. Unauthenticated requests get 302 to
+    # withered-dream-fb5a.cloudflareaccess.com login. Following that redirect yields 200
+    # from the login page, which does not mean n8n answered. Treat the Access
+    # redirect itself as up. A direct 200 (Access letting the probe through) is also up.
+    # This cannot see whether n8n is healthy behind the login.
+    maxRedirects: 0
+    expectedStatusCodes:
+      - 302
+      - 200
+
 status-website:
   # Custom domain is the site root. Omit baseUrl.
   # Upptime joins links as `${cname}${baseUrl}/history/<slug>`, so "/"
@@ -77,9 +89,9 @@ status-website:
   introTitle: "Live status for Thon Becker's sites and services."
   introMessage: >
     Checks run every 5 minutes with [Upptime](https://upptime.js.org).
-    This page covers the website, app, booking, Vaultwarden, Ente photos, and search.
+    This page covers the website, app, booking, Vaultwarden, Ente photos, search, and n8n.
     Incident history is in [SnapPetal/status](https://github.com/SnapPetal/status).
-    Search sits behind Cloudflare Access, so a green Search check means the Access login redirect responded, not that a signed-in search succeeded.
+    Search and n8n sit behind Cloudflare Access, so a green check means the Access login redirect responded, not that the backend behind login answered.
   navbar:
     - title: Status
       href: /
