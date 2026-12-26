@@ -36,12 +36,6 @@ sites:
     expectedStatusCodes:
       - 200
 
-  - name: Mail
-    url: https://mail.thonbecker.biz
-    # Mailcow web UI. Live response is 200 text/html (title "mail UI").
-    expectedStatusCodes:
-      - 200
-
   - name: Vault
     url: https://vault.thonbecker.biz/alive
     # Vaultwarden /alive. Live response is 200 application/json (server timestamp).
@@ -83,7 +77,7 @@ status-website:
   introTitle: "Live status for Thon Becker's sites and services."
   introMessage: >
     Checks run every 5 minutes with [Upptime](https://upptime.js.org).
-    This page covers the website, app, booking, Mail, Vaultwarden, Ente photos, and search.
+    This page covers the website, app, booking, Vaultwarden, Ente photos, and search.
     Incident history is in [SnapPetal/status](https://github.com/SnapPetal/status).
     Search sits behind Cloudflare Access, so a green Search check means the Access login redirect responded, not that a signed-in search succeeded.
   navbar:
