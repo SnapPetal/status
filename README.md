@@ -11,10 +11,10 @@ Monitored servers and services:
 | Website    | https://thonbecker.biz                 |
 | App        | https://app.thonbecker.biz             |
 | Booking    | https://booking.thonbecker.biz         |
-| Mail       | https://mail.thonbecker.biz            |
 | Vault      | https://vault.thonbecker.biz/alive     |
 | Photos API | https://photos-api.thonbecker.biz/ping |
 | Photos     | https://photos.thonbecker.biz          |
 | Search     | https://search.thonbecker.biz          |
+| n8n        | https://n8n.thonbecker.biz             |
 
-Search is behind Cloudflare Access. Its check treats the Access login redirect as up and does not prove SearXNG itself answered.
+Search and n8n sit behind Cloudflare Access. Their checks treat the Access login redirect as up and do not prove the backends behind login answered.
